@@ -1,0 +1,98 @@
+{
+  "name": "doc.besu",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "docusaurus": "docusaurus",
+    "prestart": "node scripts/fetch-plugin-api-docs.mjs",
+    "start": "docusaurus start",
+    "prebuild": "node scripts/fetch-plugin-api-docs.mjs",
+    "build": "docusaurus build && node scripts/copy-md-to-build.js",
+    "swizzle": "docusaurus swizzle",
+    "deploy": "docusaurus deploy",
+    "clear": "docusaurus clear",
+    "serve": "docusaurus serve",
+    "write-translations": "docusaurus write-translations",
+    "write-heading-ids": "docusaurus write-heading-ids",
+    "typecheck": "tsc",
+    "typecheck-staged": "tsc-files --noEmit",
+    "lint": "npm run lint:js && npm run lint:style",
+    "lint:js": "eslint . --ext js,jsx,ts,tsx --max-warnings=0",
+    "lint:style": "stylelint \"**/*.css\"",
+    "lint:fix": "npm run lint:js -- --fix",
+    "format": "prettier --write '{blog,docs,src,static}/**/*.{md,mdx,ts,js,tsx,jsx,json}'",
+    "format:docs": "prettier --write \"docs/**/*.{md,mdx}\"",
+    "format:docs:check": "prettier --check \"docs/**/*.{md,mdx}\"",
+    "prepare": "node scripts/husky-prepare.js"
+  },
+  "lint-staged": {
+    "**/*.{ts,tsx}": "npm run typecheck-staged",
+    "**/*.css": "npm run lint:style",
+    "**/*.{ts,js,tsx,jsx,json}": "prettier --write",
+    "**/*.{md,mdx}": "prettier --write"
+  },
+  "dependencies": {
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/plugin-content-docs": "^3.10.2",
+    "@docusaurus/plugin-google-gtag": "^3.10.2",
+    "@docusaurus/plugin-google-tag-manager": "^3.10.2",
+    "@docusaurus/preset-classic": "^3.10.2",
+    "@docusaurus/theme-common": "^3.10.2",
+    "@docusaurus/theme-mermaid": "^3.10.2",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
+    "@mdx-js/react": "^3.1.1",
+    "@r74tech/docusaurus-plugin-panzoom": "^2.5.0",
+    "clsx": "^2.1.1",
+    "docusaurus-plugin-copy-page-button": "^0.8.7",
+    "docusaurus-plugin-llms": "^0.7.0",
+    "open-ask-ai": "^0.7.3",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "unzipper": "^0.12.5"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^18.2.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@docusaurus/eslint-plugin": "^3.10.2",
+    "@docusaurus/module-type-aliases": "^3.10.1",
+    "@docusaurus/tsconfig": "^3.10.2",
+    "@docusaurus/types": "^3.10.1",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.73.0",
+    "commitizen": "^6.1.0",
+    "cz-conventional-changelog": "^6.1.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "tsc-files": "^1.1.4",
+    "typescript": "^5.9.3"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=18.12.1"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+}

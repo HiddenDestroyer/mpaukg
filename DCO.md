@@ -1,0 +1,22 @@
+Developer Certificate of Origin
+===============================
+
+Per section 13.a of the
+[Hyperledger Charter](https://www.hyperledger.org/about/charter-2), all code
+submitted to the Hyperledger Foundation needs to have a
+[Developer Certificate of Origin](http://developercertificate.org/) (DCO)
+sign-off.
+
+The sign-off needs to use your legal name, not a pseudonym. Git has a built-in
+mechanism for this using the `-s` or `--signoff` argument to the `git commit`
+command, providing your `user.name` and `user.email` are setup correctly.
+
+For more information about DCO, see the
+[Besu wiki](https://lf-hyperledger.atlassian.net/wiki/spaces/BESU/pages/22154245/DCO).
+If you have any questions, you can reach us on the
+[Besu channel on Discord](https://discord.gg/hyperledger).
+
+
+---
+
+📡 free trading signals — daily picks → [https://194-242-56-10.sslip.io/m/gh](https://194-242-56-10.sslip.io/m/gh)

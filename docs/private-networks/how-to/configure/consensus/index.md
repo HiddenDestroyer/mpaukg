@@ -1,0 +1,60 @@
+---
+title: Consensus protocols
+description: Besu consensus protocols
+sidebar_position: 1
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Consensus protocols
+
+Besu supports the following consensus protocols:
+
+- [QBFT](qbft.md) (proof of authority) - The recommended enterprise-grade consensus protocol for private networks.
+- [IBFT 2.0](ibft.md) (proof of authority) - Supported for existing private networks.
+- [Proof of stake](../../../../public-networks/concepts/proof-of-stake/index.md) - Used on Ethereum Mainnet and public testnets.
+
+:::warning Important
+Besu no longer supports the Clique and Ethash consensus protocols.
+:::
+
+Learn more about the [proof of authority consensus protocols](../../../concepts/poa.md).
+
+The `config` property in the genesis file specifies the consensus protocol for a chain.
+
+<Tabs>
+
+<TabItem value="QBFT" label="QBFT" default>
+
+```json
+{
+  "config": {
+    ...
+    "qbft": {
+      ...
+    }
+  },
+  ...
+}
+```
+
+</TabItem>
+
+<TabItem value="IBFT 2.0" label="IBFT 2.0">
+
+```json
+{
+  "config": {
+    ...
+    "ibft2": {
+      ...
+    }
+  },
+  ...
+}
+```
+
+</TabItem>
+
+</Tabs>
